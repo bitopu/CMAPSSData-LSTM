@@ -1,0 +1,122 @@
+<mxGraphModel dx="1000" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <mxCell id="title" value="&lt;b&gt;Time-Distributed CNN-LSTM Architecture&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;" vertex="1" parent="1">
+      <mxGeometry x="240" y="20" width="400" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lbl_input" value="&lt;b&gt;Input Sequence&lt;/b&gt;&lt;br&gt;(Window Size = 30)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="60" y="460" width="120" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="in_tm1" value="Step t-1&lt;br&gt;(6x4 Image)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="200" y="440" width="60" height="70" as="geometry" />
+    </mxCell>
+    
+    <mxCell id="in_t" value="Step t&lt;br&gt;(6x4 Image)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="380" y="440" width="60" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="in_tp1" value="Step t+1&lt;br&gt;(6x4 Image)" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="560" y="440" width="60" height="70" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lbl_cnn" value="&lt;b&gt;CNN Layer&lt;/b&gt;&lt;br&gt;(Time Distributed)&lt;br&gt;Filters: 36, Kernel: (3,1)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="40" y="325" width="160" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cnn_tm1" value="Conv2d &amp;amp; Pool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="180" y="310" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cnn_t" value="Conv2d &amp;amp; Pool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="360" y="310" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cnn_tp1" value="Conv2d &amp;amp; Pool" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="540" y="310" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="shared_w" value="&lt;i&gt;(Shared Weights)&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontColor=#666666;" vertex="1" parent="1">
+      <mxGeometry x="360" y="370" width="100" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_share_1" style="edgeStyle=none;html=1;endArrow=none;dashed=1;dashPattern=1 2;strokeColor=#999999;" edge="1" parent="1" source="cnn_tm1" target="cnn_t">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="arr_share_2" style="edgeStyle=none;html=1;endArrow=none;dashed=1;dashPattern=1 2;strokeColor=#999999;" edge="1" parent="1" source="cnn_t" target="cnn_tp1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lbl_lstm" value="&lt;b&gt;LSTM Layer&lt;/b&gt;&lt;br&gt;Hidden Size: 64" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="60" y="185" width="120" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lstm_tm1" value="LSTM Cell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="180" y="170" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lstm_t" value="LSTM Cell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="360" y="170" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lstm_tp1" value="LSTM Cell" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="540" y="170" width="100" height="60" as="geometry" />
+    </mxCell>
+
+    <mxCell id="l_arr1" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" edge="1" parent="1" source="lstm_tm1" target="lstm_t">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="l_arr2" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;fillColor=#d5e8d4;strokeColor=#82b366;" edge="1" parent="1" source="lstm_t" target="lstm_tp1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="lbl_out" value="&lt;b&gt;Attention &amp;amp; FC&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;" vertex="1" parent="1">
+      <mxGeometry x="60" y="80" width="120" height="30" as="geometry" />
+    </mxCell>
+
+    <mxCell id="atten_block" value="Attention Mechanism" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+      <mxGeometry x="160" y="90" width="500" height="40" as="geometry" />
+    </mxCell>
+
+    <mxCell id="fc_out" value="FC (Output)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" vertex="1" parent="1">
+      <mxGeometry x="375" y="30" width="70" height="40" as="geometry" />
+    </mxCell>
+
+    <mxCell id="c1" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="in_tm1" target="cnn_tm1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c2" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="in_t" target="cnn_t">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="c3" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="in_tp1" target="cnn_tp1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="cl1" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="cnn_tm1" target="lstm_tm1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="cl2" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="cnn_t" target="lstm_t">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="cl3" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="cnn_tp1" target="lstm_tp1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="la1" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.15;entryY=1;" edge="1" parent="1" source="lstm_tm1" target="atten_block">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="la2" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="lstm_t" target="atten_block">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+    <mxCell id="la3" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.85;entryY=1;" edge="1" parent="1" source="lstm_tp1" target="atten_block">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <mxCell id="ao1" style="edgeStyle=none;html=1;endArrow=classic;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="atten_block" target="fc_out">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>
